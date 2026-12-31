@@ -29,7 +29,7 @@ A desktop game hub with three classic games, **Snake**, **Maze** and **2048**, w
 
 ## Tech stack
 
-C++17 · SFML 3 (graphics, window) · SQLite 3 · CMake ≥ 3.22 · CTest · GitHub Actions (Linux and macOS)
+C++17 · SFML 3 (graphics, window) · SQLite 3 · CMake ≥ 3.22 · CTest · GitHub Actions
 
 ## Architecture
 
@@ -93,7 +93,7 @@ Windows, the core-only build, fonts and troubleshooting are covered in [SETUP.md
 - **ScoreStore:** keeps the maximum, persists to disk, stores names containing SQL metacharacters intact, and reports open failures.
 - **Menu and fonts:** input parsing, and the `ARCADE_FONT` override.
 
-CTest also checks that the menu exits on "4" and on end of input, and that `--version` works. CI builds the core on Linux and macOS with warnings as errors, builds the full game against SFML 3 on Linux, renders the screenshots under Xvfb, and uploads them with a Linux binary as artifacts.
+CTest also checks that the menu exits on "4" and on end of input, and that `--version` works. CI builds the core with warnings as errors, builds the full game against SFML 3 on Linux, renders the screenshots under Xvfb, and uploads them with a Linux binary as artifacts.
 
 ## Deployment
 

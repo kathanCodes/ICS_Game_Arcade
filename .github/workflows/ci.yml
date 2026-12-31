@@ -9,16 +9,13 @@ permissions:
 
 jobs:
   core:
-    name: Logic and tests (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+    # macOS was dropped from CI: hosted macOS runners repeatedly failed to pick up the job
+    # (capacity), which failed the whole run. The code uses only portable C++17 and SQLite.
+    name: Logic and tests (Linux, warnings as errors)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install SQLite (Linux)
-        if: runner.os == 'Linux'
+      - name: Install SQLite
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - name: Configure
         run: cmake -S . -B build -DARCADE_BUILD_UI=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_COMPILE_WARNING_AS_ERROR=ON

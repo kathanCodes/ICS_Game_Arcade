@@ -61,7 +61,7 @@ Each game owns its rules in a class with no graphics dependency: `step()` / `mov
 
 ### 2.2 Technology
 
-C++17; SFML 3.0 (Graphics, Window, System); SQLite 3 through its C API; CMake 3.22+ with CTest and FetchContent; GitHub Actions on Ubuntu and macOS.
+C++17; SFML 3.0 (Graphics, Window, System); SQLite 3 through its C API; CMake 3.22+ with CTest and FetchContent; GitHub Actions on Ubuntu.
 
 ## 3. Features and Current Status
 
@@ -74,7 +74,7 @@ C++17; SFML 3.0 (Graphics, Window, System); SQLite 3 through its C API; CMake 3.
 | Maze | Worked; right and bottom borders off-screen | Rules in `Maze`; visible goal and timer; border fixed |
 | 2048 | Worked if `arial.ttf` was in the working directory | Font search with an override; standard scoring; tile colours; win notice |
 | High scores | SQLite; errors ignored; read-then-write | RAII `ScoreStore`; atomic UPSERT; exceptions on failure |
-| Tests and CI | None | 19 unit tests, 3 CLI tests; CI on Linux and macOS |
+| Tests and CI | None | 19 unit tests, 3 CLI tests; CI on Linux |
 
 ## 4. Issues Identified and Resolutions
 
@@ -107,7 +107,7 @@ C++17; SFML 3.0 (Graphics, Window, System); SQLite 3 through its C API; CMake 3.
 | Warnings | Unknown | Clean under `-Wall -Wextra -Wpedantic -Wconversion -Wshadow`; CI treats warnings as errors for the core |
 | Resource safety | Raw `sqlite3*`, unchecked | RAII store and statement wrappers; non-copyable |
 | Security | Parameterised queries (already good) | Kept; tested with a name containing SQL metacharacters |
-| CI and artifacts | None | Linux and macOS core builds; a Linux full build with Xvfb screenshots and a binary artifact |
+| CI and artifacts | None | Linux core build with warnings as errors; a full SFML 3 build with Xvfb screenshots and a binary artifact |
 | Documentation | None | README, SETUP, this report, `.editorconfig`, `.clang-format` |
 
 ## 6. Testing and Evaluation
@@ -148,7 +148,7 @@ A web version would need either a WebAssembly port with Emscripten (SFML 3 does 
 
 - The menu is still console-based, so two windows are involved. An in-window menu and game-over screen would be more conventional.
 - There is no pause or restart, and Snake speed and maze size are fixed.
-- Windows builds are documented (vcpkg) but not exercised in CI.
+- Windows (vcpkg) and macOS (Homebrew) builds are documented but not exercised in CI. The macOS job was removed after hosted runners repeatedly failed to start it.
 - High scores are local and unauthenticated by design; there is no name entry.
 - Packaged releases (AppImage, `.app`, zip) from tagged builds are not set up.
 
