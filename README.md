@@ -108,7 +108,7 @@ This is a native desktop application: SFML opens OS windows and reads the keyboa
 ## Documentation
 
 - [SETUP.md](SETUP.md): prerequisites per OS, build options, running, troubleshooting
-- [docs/REPORT.md](docs/REPORT.md): features, issues and resolutions, industry expectations, testing, limitations
+- [docs/REPORT.md](docs/REPORT.md) ([PDF](docs/REPORT.pdf)): features, issues and resolutions, industry expectations, testing, limitations
 
 ## Licence
 
